@@ -30,7 +30,7 @@ export default function IncrementVolunteers() {
   // Supprimer un volontaire
   const deleteVolunteer = async (id: number) => {
     try {
-      await axios.delete(`http://localhost:8000/volunteers/${id}/`);
+      await axios.delete(`http://localhost:8000/volunteers/1/volunteers_delete`);
       // Mettre à jour l'état local pour enlever le volontaire
       setVolunteers(volunteers.filter((v) => v.id !== id));
     } catch (err) {
@@ -47,9 +47,10 @@ export default function IncrementVolunteers() {
 
     try {
       const response = await axios.put<Volunteers>(
-        `http://localhost:8000/volunteers/${id}/`,
+        `http://localhost:8000/volunteers/1/`,
         { firstname: newFirstname, lastname: newLastname }
       );
+      
       // Mettre à jour l'état local
       setVolunteers(volunteers.map((v) => (v.id === id ? response.data : v)));
     } catch (err) {
@@ -62,6 +63,7 @@ export default function IncrementVolunteers() {
   return (
     <div>
       <h1>Tout les bénévoles</h1>
+      <div><p>points user : </p></div>
       <ul className="flex items-center gap-3 flex-col bg-blue-600">
         {volunteers.map((v) => (
           <li className="flex flex-row items-center justify-evenly bg-red-600" key={v.id}>
