@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
 
 import "./globals.css";
+import Navbar from "./component/NavBar";
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr-FR">
+    <html lang="fr">
       <body>
-        {children}
+        <header>
+          <Navbar />  
+        </header>
+        <main>{children}</main>  
       </body>
     </html>
   );
