@@ -4,4 +4,4 @@ export * from "./collects";
 export * from "./coordinates";
 export * from "./cities";
 export * from "./associations";
-export * from "./wastes_types";
+export * from "./WastesTypes";

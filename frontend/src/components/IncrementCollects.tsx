@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
-import type { Wastes_types } from "../types/wastes_types";
+import type { Wastes_types } from "../types/WastesTypes";
 
 export default function IncrementWastes_types() {
   const [wastes_types, setWastes_types] = useState<Wastes_types[]>([]);

@@ -1,4 +1,4 @@
-import IncrementWastes_types from "../component/incrément_collects";
+import IncrementWastes_types from "../../components/IncrementCollects";
 
 
 export default function HomePage() {

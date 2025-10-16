@@ -1,4 +1,4 @@
-import IncrementVolunteers from "../component/increment_volunteers";
+import IncrementVolunteers from "../../components/IncrementVolunteers";
 
 export default function HomePage() {
   return (

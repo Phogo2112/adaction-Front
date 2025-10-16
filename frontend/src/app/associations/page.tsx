@@ -1,4 +1,4 @@
-import IncrementAssociations from "../component/increment_association";
+import IncrementAssociations from "../../components/IncrementAssociations";
 
 export default function HomePage() {
     return (
