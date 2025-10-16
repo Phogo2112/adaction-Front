@@ -9,6 +9,24 @@ export default function IncrementAssociations() {
   const [loading, setLoading] = useState(false);
   const [counts, setCounts] = useState<Record<number, number>>({});
 
+  async function deletePoints() {
+    try {
+      const response = await fetch('http://localhost:8000/volunteers/1/delete_points/', {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ points: 100 }), // 👈 le nombre de points à retirer
+      });
+  
+      const data = await response.json();
+      console.log("✅ Réponse du serveur:", data);
+    } catch (error) {
+      console.error("❌ Erreur lors du retrait de points:", error);
+    }
+  }
+
+
   const fetchAssociation = async () => {
     setLoading(true);
     try {
@@ -40,7 +58,7 @@ export default function IncrementAssociations() {
               {a.image}
               {a.description}
             </div>
-            <button className="bg-green-500 px-4 mx-4 my-2.5 py-2.5">
+            <button className="bg-green-500 px-4 mx-4 my-2.5 py-2.5" >
               {a.points}
             </button>
           </li>

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import type { Volunteers } from "../types";
+import type { Volunteers } from "../types/volunteers";
 
 type Props = { volunteer?: Volunteers };
 
@@ -11,7 +11,7 @@ export default function Navbar({ volunteer }: Props) {
       <Link href="/volunteers" className="bg-white">Bénévoles</Link>
       <Link href="/collects" className="bg-white">Collectes</Link>
       <Link href="/associations" className="bg-white">Associations</Link>
-      {/* <div className="">{volunteer?.points ?? 0}</div> */}
+      <div className="">{volunteer?.points ?? 0}</div>
     </nav>
   );
 }
