@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import type { Cities } from "../../types/cities";
 
+const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
 export default function HomePage() {
   const [cities, setCities] = useState<Cities[]>([]);
@@ -16,7 +17,7 @@ export default function HomePage() {
       setLoading(true);
       try {
         const response = await axios.get<Cities[]>(
-          "http://localhost:8000/cities/"
+          `${apiUrl}/cities/`
         );
         setCities(response.data);
       } catch (error) {
@@ -33,9 +34,16 @@ export default function HomePage() {
     setSelectedCity(e.target.value);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     console.log("Ville sélectionnée :", selectedCity);
+    const response = await fetch(`${apiUrl}/cities/1/add_cities/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({})
+    });
     // Ici tu peux ajouter l'envoi de la collecte
   };
 
@@ -61,7 +69,6 @@ export default function HomePage() {
             ))}
           </select>
 
-          {/* Ton composant pour les types de déchets */}
           <IncrementWastes_types />
 
           <button type="submit">Envoyer la collecte</button>

@@ -3,18 +3,18 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import type { Wastes_types } from "../types/WastesTypes";
-
+const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 export default function IncrementWastes_types() {
   const [wastes_types, setWastes_types] = useState<Wastes_types[]>([]);
-  const [loading, setLoading] = useState(false);
+ 
   const [counts, setCounts] = useState<Record<number, number>>({});
 
   // Récupérer tous les types de déchets
   const fetchWastes_types = async () => {
-    setLoading(true);
+
     try {
       const response = await axios.get<Wastes_types[]>(
-        "http://localhost:8000/wastes_types/"
+        `${apiUrl}/wastes_types/`
       );
       setWastes_types(response.data);
       // Initialise chaque compteur à 0
@@ -24,10 +24,7 @@ export default function IncrementWastes_types() {
       });
       setCounts(initialCounts);
     } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
+      console.error(err);}
   };
   // Helper: récupère la valeur par nom fonctionnel (ex: 'glass_nb')
   const getCountByName = (name: string): number => {
@@ -37,7 +34,7 @@ export default function IncrementWastes_types() {
 
   const handleSubmit = async () => {
     try {
-      const response = await fetch(`http://localhost:8000/volunteers/1/add_points/`, {
+      const response = await fetch(`${apiUrl}/volunteers/1/add_points/`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
