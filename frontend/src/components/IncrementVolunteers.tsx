@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import type { Volunteers } from "../types/volunteers";
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 export default function IncrementVolunteers() {
   const [volunteers, setVolunteers] = useState<Volunteers[]>([]);
   const [loading, setLoading] = useState(false);
@@ -14,7 +13,7 @@ export default function IncrementVolunteers() {
     setLoading(true);
     try {
       const response = await axios.get<Volunteers[]>(
-        `${apiUrl}/volunteers/`
+        "http://localhost:8000/volunteers/"
       );
       setVolunteers(response.data);
     } catch (err) {
@@ -31,7 +30,7 @@ export default function IncrementVolunteers() {
   // Supprimer un volontaire
   const deleteVolunteer = async (id: number) => {
     try {
-      await axios.delete(`${apiUrl}/volunteers/1/volunteers_delete`);
+      await axios.delete(`http://localhost:8000/volunteers/1/volunteers_delete`);
       // Mettre à jour l'état local pour enlever le volontaire
       setVolunteers(volunteers.filter((v) => v.id !== id));
     } catch (err) {
@@ -48,7 +47,7 @@ export default function IncrementVolunteers() {
 
     try {
       const response = await axios.put<Volunteers>(
-        `${apiUrl}/volunteers/1/`,
+        `http://localhost:8000/volunteers/1/`,
         { firstname: newFirstname, lastname: newLastname }
       );
       
